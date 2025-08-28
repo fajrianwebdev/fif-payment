@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIF TO PAY - Antarmuka Pembayaran</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0f1f;
+            background-image: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.2) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+        }
+
+        .futuristic-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 
+                        0 0 20px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease-in-out;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .futuristic-card:nth-child(1) { animation-delay: 0.1s; }
+        .futuristic-card:nth-child(2) { animation-delay: 0.2s; }
+        .futuristic-card:nth-child(3) { animation-delay: 0.3s; }
+        .futuristic-card:nth-child(4) { animation-delay: 0.4s; }
+
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .futuristic-card:hover {
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 
+                        0 0 40px rgba(59, 130, 246, 0.6);
+            transform: translateY(-5px) !important;
+        }
+        
+        .header-glow {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+            filter: blur(50px);
+        }
+        
+        .glow-button {
+            background: rgba(59, 130, 246, 0.8);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5), 
+                        inset 0 0 5px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .glow-button:hover {
+            background: rgba(96, 165, 250, 1);
+            box-shadow: 0 0 25px rgba(96, 165, 250, 0.8),
+                        inset 0 0 8px rgba(255, 255, 255, 0.4);
+        }
+        
+        .copy-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .copy-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        #qris-image {
+            transition: transform 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        #qris-image:hover {
+            transform: scale(1.05);
+        }
+        #qris-modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        #qris-modal-image {
+            transition: transform 0.3s ease-in-out;
+            animation: zoomIn 0.3s ease-out;
+        }
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="text-white antialiased">
+
+    <div class="min-h-screen w-full p-4 sm:p-6 lg:p-8">
+        <div class="max-w-4xl mx-auto">
+            
+            <header class="relative text-center py-8 mb-12 overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full header-glow opacity-50"></div>
+                <h1 class="relative text-4xl sm:text-5xl font-black tracking-widest uppercase text-shadow-lg" style="opacity:0; animation: fadeInUp 0.5s ease-out forwards;">
+                    FIF TO PAY
+                </h1>
+            </header>
+
+            <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="futuristic-card rounded-2xl p-6 md:col-span-2 flex flex-col items-center text-center">
+                    <h2 class="text-2xl font-bold tracking-[0.3em] text-blue-300">--QRISALLPAY--</h2>
+                    <div class="my-6 p-4 bg-white rounded-xl shadow-lg">
+                        <img src="https://files.catbox.moe/hx0uxs.png"
+                             alt="QRIS Code" 
+                             id="qris-image"
+                             class="rounded-lg w-48 h-48 sm:w-64 sm:h-64 object-cover"
+                             onerror="this.onerror=null;this.src='https://placehold.co/256x256/e0e0e0/333?text=QRIS+Not+Found';">
+                    </div>
+                    <button class="glow-button w-full max-w-xs py-3 rounded-xl text-lg font-bold tracking-wider">
+                        Download QRIS
+                    </button>
+                </div>
+
+                <div class="futuristic-card rounded-2xl p-6 flex flex-col">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://files.catbox.moe/v02hmh.png"
+                             alt="Logo Dana" 
+                             class="w-10 h-10 object-contain"
+                             onerror="this.style.display='none'">
+                        <h3 class="text-2xl font-bold">Dana</h3>
+                    </div>
+                    <div class="flex-grow my-4 bg-black bg-opacity-20 p-4 rounded-lg">
+                        <p id="dana-number" class="text-xl sm:text-2xl font-semibold tracking-wider">&gt; 082256765922</p>
+                    </div>
+                    <button onclick="copyToClipboard('dana-number', this)" class="copy-button w-full py-3 rounded-xl text-lg font-bold tracking-wider flex items-center justify-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Salin Nomor</span>
+                    </button>
+                </div>
+
+                <div class="futuristic-card rounded-2xl p-6 flex flex-col">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://files.catbox.moe/caug1w.png" 
+                             alt="Logo GoPay" 
+                             class="w-12 h-10 object-contain"
+                             onerror="this.style.display='none'">
+                        <h3 class="text-2xl font-bold">GoPay</h3>
+                    </div>
+                    <div class="flex-grow my-4 bg-black bg-opacity-20 p-4 rounded-lg">
+                        <p id="gopay-number" class="text-xl sm:text-2xl font-semibold tracking-wider">&gt; 082256765922</p>
+                    </div>
+                    <button onclick="copyToClipboard('gopay-number', this)" class="copy-button w-full py-3 rounded-xl text-lg font-bold tracking-wider flex items-center justify-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Salin Nomor</span>
+                    </button>
+                </div>
+
+                <div class="futuristic-card rounded-2xl p-6 md:col-span-2">
+                    <p class="text-center text-yellow-400 mb-6">⚠️ Harap konfirmasi pembayaran ke Owner</p>
+                    <div class="bg-white/10 p-4 rounded-xl flex flex-col sm:flex-row items-center gap-6">
+                        <img src="https://files.catbox.moe/dqtge0.png" 
+                             alt="Foto Profil Owner" 
+                             class="w-24 h-24 rounded-full border-4 border-blue-400 shadow-lg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B82F6/FFFFFF?text=Owner';">
+                        
+                        <div class="flex-grow flex flex-col sm:flex-row gap-4 w-full">
+                            <a href="https://t.me/fiffxxyz" target="_blank" class="glow-button w-full py-3 rounded-xl text-lg font-bold tracking-wider flex items-center justify-center gap-3">
+                                <img src="https://img.uxwing.com/wp-content/themes/uxwing/download/brands-social-media/telegram-white-icon.png" 
+                                     alt="Logo Telegram" class="w-6 h-6 object-contain" onerror="this.style.display='none'">
+                                <span>TELEGRAM</span>
+                            </a>
+                            <a href="https://wa.me/+6281273189432?text=Halo,%20saya%20ingin%20konfirmasi%20pembayaran%20untuk%20pesanan%20saya." target="_blank" class="glow-button w-full py-3 rounded-xl text-lg font-bold tracking-wider flex items-center justify-center gap-3">
+                                <img src="https://img.uxwing.com/wp-content/themes/uxwing/download/brands-social-media/whatsapp-white-icon.png" 
+                                     alt="Logo WhatsApp" class="w-6 h-6 object-contain" onerror="this.style.display='none'">
+                                <span>WHATSAPP</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="text-center py-8 mt-8 text-gray-500">
+                <p>&copy; 2025 FIF TO PAY. Hak cipta dilindungi.</p>
+            </footer>
+        </div>
+    </div>
+
+    <div id="qris-modal" class="hidden fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4">
+        <img id="qris-modal-image" src="" alt="QRIS Code Enlarged" class="max-w-full max-h-full rounded-lg">
+    </div>
+
+    <script>
+        function copyToClipboard(elementId, buttonElement) {
+            const textToCopy = document.getElementById(elementId).innerText.substring(2);
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            
+            tempTextArea.select();
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(textToCopy);
+                } else {
+                    document.execCommand('copy');
+                }
+                
+                const originalText = buttonElement.querySelector('span').innerText;
+                buttonElement.querySelector('span').innerText = 'Tersalin!';
+                setTimeout(() => {
+                    buttonElement.querySelector('span').innerText = originalText;
+                }, 2000);
+
+            } catch (err) {
+                console.error('Gagal menyalin teks: ', err);
+                const originalText = buttonElement.querySelector('span').innerText;
+                buttonElement.querySelector('span').innerText = 'Error!';
+                setTimeout(() => {
+                    buttonElement.querySelector('span').innerText = originalText;
+                }, 2000);
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        const qrisImage = document.getElementById('qris-image');
+        const qrisModal = document.getElementById('qris-modal');
+        const qrisModalImage = document.getElementById('qris-modal-image');
+
+        qrisImage.addEventListener('click', () => {
+            qrisModalImage.src = qrisImage.src;
+            qrisModal.classList.remove('hidden');
+        });
+
+        qrisModal.addEventListener('click', () => {
+            qrisModal.classList.add('hidden');
+        });
+    </script>
+
+</body>
+</html>
